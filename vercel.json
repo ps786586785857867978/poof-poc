@@ -1,0 +1,7 @@
+{
+  "framework": "vite",
+  "regions": ["fra1"],
+  "rewrites": [
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}

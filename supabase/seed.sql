@@ -1,0 +1,65 @@
+-- Poof POC: demo data. Safe to run more than once.
+-- Meeting point: 51°01'20.4"N 4°29'16.0"E  =  51.0223333, 4.4877778
+
+insert into members (id, name) values
+  ('lotte', 'Lotte'),
+  ('wout',  'Wout'),
+  ('elise', 'Elise')
+on conflict (id) do update set name = excluded.name;
+
+insert into meetups (
+  id, group_name, starts_at, area,
+  meeting_point_name, meeting_lat, meeting_lng, radius_m, required_phones,
+  share_cents, currency, essentials, cancellation_terms, clue
+) values (
+  'poof-poc',
+  'Weekend Explorers',
+  '2026-12-19 14:00:00+01',
+  'Mechelen',
+  'Meeting point, Mechelen',
+  51.0223333, 4.4877778, 200, 3,
+  3200, 'eur',
+  'Indoors, step-free access, about 2 hours.',
+  'Cancel at least 24 hours before the meetup for a full refund. After that, the venue''s cancellation rules apply.',
+  'Wear something you don''t mind getting a bit dirty.'
+)
+on conflict (id) do update set
+  group_name         = excluded.group_name,
+  starts_at          = excluded.starts_at,
+  area               = excluded.area,
+  meeting_point_name = excluded.meeting_point_name,
+  meeting_lat        = excluded.meeting_lat,
+  meeting_lng        = excluded.meeting_lng,
+  radius_m           = excluded.radius_m,
+  required_phones    = excluded.required_phones,
+  share_cents        = excluded.share_cents,
+  currency           = excluded.currency,
+  essentials         = excluded.essentials,
+  cancellation_terms = excluded.cancellation_terms,
+  clue               = excluded.clue;
+
+insert into attendance (meetup_id, member_id) values
+  ('poof-poc', 'lotte'),
+  ('poof-poc', 'wout'),
+  ('poof-poc', 'elise')
+on conflict (meetup_id, member_id) do nothing;
+
+insert into activity_secrets (
+  meetup_id, title, venue, address, lat, lng, booking_code, details
+) values (
+  'poof-poc',
+  'Pottery workshop',
+  'Studio Klei',
+  'Mechelen city centre, about 10 minutes on foot',
+  51.0262, 4.4805,
+  'PF-2417',
+  'Two hours at the wheel with a ceramicist. Aprons and clay are provided.'
+)
+on conflict (meetup_id) do update set
+  title        = excluded.title,
+  venue        = excluded.venue,
+  address      = excluded.address,
+  lat          = excluded.lat,
+  lng          = excluded.lng,
+  booking_code = excluded.booking_code,
+  details      = excluded.details;
